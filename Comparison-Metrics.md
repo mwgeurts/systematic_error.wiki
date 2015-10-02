@@ -1,4 +1,14 @@
-Similar to Failure Modes, the TomoTherapy FMEA Simulation Tool uses "plugin" functions to allow customized metrics to be added.  Each metric is computed for the reference (unmodified) plan dose and each Failure Mode simulated dose.  The cell array `metrics` in the function `AutoSystematicError()` specifies the list of plugins that will be executed for each dose volume.  Each row in this array specifies the name, function, and optional additional arguments to be passed to the plugin function as three string elements.  In the following example, the plugin "gamma2pct1mm" calls the function "CalcGammaMetric" with the additional arguments "2" and "1".  Multiple arguments (up to three) can be specified in the argument string, separated by a forward slash (/).  At this time, only static values for optional parameters are currently supported.
+Similar to Failure Modes, the TomoTherapy FMEA Simulation Tool uses "plugin" functions to allow customized metrics to be added.  Each metric is computed for the reference (unmodified) plan dose and each Failure Mode simulated dose.  
+
+## Contents
+
+* [Metric Specification](#metric-specification)
+* [Current Installed Metrics](#current-installed-metrics)
+* [Adding New Metric Plugins](#adding-new-metric-plugins)
+
+## Metric Specification
+
+The cell array `metrics` in the function `AutoSystematicError()` specifies the list of plugins that will be executed for each dose volume.  Each row in this array specifies the name, function, and optional additional arguments to be passed to the plugin function as three string elements.  In the following example, the plugin "gamma2pct1mm" calls the function "CalcGammaMetric" with the additional arguments "2" and "1".  Multiple arguments (up to three) can be specified in the argument string, separated by a forward slash (/).  At this time, only static values for optional parameters are currently supported.
 
 ```matlab
 metrics = {'gamma2pct1mm'   'CalcGammaMetric'   '2/1'};
