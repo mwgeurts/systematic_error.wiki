@@ -1,9 +1,5 @@
 The following sections demonstrate the algorithms used for computing field comparison metrics of the ViewRay Field Uniformity-Timing Check application.
 
-## Contents
-
-* [Gamma Computation](#gamma-computation)
-
 ## Gamma Computation
 
 Gamma analysis is performed based on the formalism presented by D. A. Low et. al., [A technique for the quantitative evaluation of dose distributions.](http://www.ncbi.nlm.nih.gov/pubmed/9608475), Med Phys. 1998 May; 25(5): 656-61.  In this formalism, the Gamma quality index *&gamma;* is defined as follows for each point along the measured profile *R<sub>m</sub>* given the reference profile *R<sub>c</sub>*:
