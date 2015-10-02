@@ -1,5 +1,12 @@
 The TomoTherapy FMEA Simulation Tool documents all results into a series of Comma Separated Value (.csv) Microsoft&reg; Excel&reg; files. The format of each file is detailed below.
 
+### Contents
+
+* [Results Excel File](#results-excel-file)
+* [DVH Excel Files](#dvh-excel-files)
+* [Metric Excel Files](*metric-excel-files)
+* [DICOM Files](#dicom-files)
+
 ### Results Excel File
 
 The name and path of the Results Excel file is declared in `AutoSystematicError()` in the line `resultsCSV = '../Study_Results/Results.csv';`.  The first few rows are prepended with hash (#) symbols and contain title and version information. The next row contains a list of column headers.  A new line is then written out for each plan simulated by the tool.  The following information is contained in each column:
@@ -28,12 +35,12 @@ The first row of the DVH Excel file starts with a hash symbol (#) with the file 
 
 Finally, it should be noted that this tool currently does not consider partial voxels in volume or DVH calculation, and will therefore differ from the TomoTherapy Treatment Planning System.
 
-## DICOM Files
-
-If `saveDICOM` is set to true, the TomoTherapy FMEA Simulation Tool will create a folder for each plan using the plan UID under the folder specified by `DICOMDDir`. A full set of DICOM files will be saved, including CT images, RT structure set, reference RT Plan and Dose files, and an RT Plan and Dose file for each modification, using the naming format `RTPlan_calc.dcm` and `RTDose_calc.dcm`, where `calc` is `reference` or the name of the modification.  
-
 ## Metric Excel Files
 
 A final Excel file is created for each metric declared in the `metrics` cell array.  The path where each metric file is saved is declared in `AutoSystematicError()` in the line `metricDir = '../Study_Results/';`. Again, this directory must exist prior to application execution and the tool must have read/write access.  The name of each Metric Excel file is the name of specified in the first column of the `metrics` cell array, followed by the .csv extension.
 
 The first row of each Metric Excel file contains the column headers.  A new line is then written out for each plan simulated by the tool. Equivalent to the Results Excel file, the first column contains the Plan UID and the second contains the Plan Type.  The remaining columns are then populated with the metric computed, with the reference metric in the third column followed by each Failure Mode.  The column header is the name of the plugin, specified in the `modifications` cell array.
+
+## DICOM Files
+
+If `saveDICOM` is set to true, the TomoTherapy FMEA Simulation Tool will create a folder for each plan using the plan UID under the folder specified by `DICOMDDir`. A full set of DICOM files will be saved, including CT images, RT structure set, reference RT Plan and Dose files, and an RT Plan and Dose file for each modification, using the naming format `RTPlan_calc.dcm` and `RTDose_calc.dcm`, where `calc` is `reference` or the name of the modification.  
