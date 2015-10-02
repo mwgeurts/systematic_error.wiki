@@ -1,4 +1,14 @@
-Failure modes are simulated by adjusting the optimized delivery plan for each optimized TomoTherapy treatment plan using "plugin" functions.  The cell array `modifications` in the function `AutoSystematicError()` specifies the list of plugins that will be executed for each TomoTherapy plan.  Each row in this array specifies the name, function, and optional additional arguments to be passed to the plugin function as three string elements.  In the following example, the plugin "mlcrand2pct" calls the function "ModifyMLCRandom" with the additional argument "2".  Multiple arguments (up to three) can be specified in the argument string, separated by a forward slash (/).  At this time, only static values for optional parameters are currently supported.
+Failure modes are simulated by adjusting the optimized delivery plan for each optimized TomoTherapy treatment plan using "plugin" functions.  
+
+## Contents
+
+* [Failure Mode Specification](#failure-mode-specification)
+* [Current Installed Failure Modes](#current-installed-failure-modes)
+* [Adding New Failure Mode Plugins](#adding-new-failure-mode-plugins)
+
+## Failure Mode Specification
+
+The cell array `modifications` in the function `AutoSystematicError()` specifies the list of plugins that will be executed for each TomoTherapy plan.  Each row in this array specifies the name, function, and optional additional arguments to be passed to the plugin function as three string elements.  In the following example, the plugin "mlcrand2pct" calls the function "ModifyMLCRandom" with the additional argument "2".  Multiple arguments (up to three) can be specified in the argument string, separated by a forward slash (/).  At this time, only static values for optional parameters are currently supported.
 
 ```matlab
 modifications = {'mlcrand2pct'   'ModifyMLCRandom'   '2'};
