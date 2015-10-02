@@ -8,7 +8,7 @@ The following wiki pages contain additional information about this application. 
 
 * [[Computational Methods]]: here you will find details on the algorithms and methods used by this application 
 * [[Installation and Use]]: details instructions on how to install, adjust global parameters, and execute the application (compatibility and dependency information can be found below)
-* [[Software Compatibility]]: lists the input data, operating system, and MATLAB versions validated during testing as well as required toolboxes or other runtime dependencies
+* [[Software Compatibility]]: lists the operating system and MATLAB versions validated during testing as well as required toolboxes or other runtime dependencies, including specification of the dose calculation server
 * [[Failure Modes]]: lists the included failure mode plugins and how they can be used during error simulation, as well as the format for generating new plugin functions
 * [[Comparison Metrics]]: lists the included comparison metric plugins and how they can be used during error simulation analysis, as well as the format for generating new metric plugin functions 
 * [[Report Files]]: lists the current output files/folders and file formats
