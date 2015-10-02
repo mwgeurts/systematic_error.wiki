@@ -3,10 +3,10 @@ The following sections provide instructions on installing, configuring, and runn
 ## Contents
 
 * [Installation](#installation)
+* [Beam Model Files](#beam-model-files)
 * [Dose Calculation](#dose-calculation)
 * [Compatibility](#compatibility)
 * [Global Variables](#global-variables)
-* [Reference Data](#reference-data)
 * [Application Use](#application-use)
 
 ## Installation
@@ -16,6 +16,8 @@ To install the TomoTherapy FMEA Simulation Tool, copy all MATLAB .m, .fig files,
 ```
 git clone --recursive https://github.com/mwgeurts/systematic_error
 ```
+
+## Beam Model Files
 
 Next, copy the following beam model files in a folder named `GPU` in the same directory.  These files will be copied to the computation server along with the plan files at the time of program execution.  To change the location of this folder, edit the line `modeldir = './GPU';` in the function `AutoSystematicError()`.
 
@@ -40,3 +42,13 @@ Global configuration variables such as Gamma criteria and the expected beam on t
 | Global&nbsp;Variable | Default&nbsp;Value | Description |
 |-----------------|---------------|-------------|
 | anon | false | Anonymous flag.  If true, only the archive XML SHA1 signature and MVCT UID will be stored, and no additinal patient identifying information will be included in the results |
+
+## Application Use
+
+To run this application, call the function `AutoSystematicError()` from MATLAB with no input arguments.  As described below, the application will find all patient archives (filename appended with "_patient.xml") within a specified input directory and run the FMEA simulation.  To change the search directory, edit the `inputDir` declaration statement in the function `AutoSystematicError()`.  When searching the input directory, the folder lists are intentionally randomized such that the plans are processed by the tool in a random order.
+
+Because this application runs without a user interface, it may also be executed via a terminal, as shown in the following example:
+
+```
+/Applications/MATLAB_R2015b.app/bin/matlab -nodesktop -r AutoSystematicError
+```
